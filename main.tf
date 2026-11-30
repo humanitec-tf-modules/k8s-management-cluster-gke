@@ -31,9 +31,15 @@ data "google_service_account" "cloud_account" {
   account_id = var.cloud_account_service_account_email
 }
 
-# Random suffix for the generated IAM custom role ID. Created only if no ID is passed in
+# Random suffix for the generated IAM custom role ID. Created only if no ID is passed in.
+# Regenerated whenever the role is recreated, so a new role never reuses the ID of a soft-deleted one
 resource "random_string" "iam_role_id_suffix" {
   count = var.iam_role_id == null ? 1 : 0
+
+  keepers = {
+    cluster = var.gke_cluster_name
+    project = local.gke_project_id
+  }
 
   length  = 4
   upper   = false

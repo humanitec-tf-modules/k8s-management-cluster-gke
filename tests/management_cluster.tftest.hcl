@@ -46,8 +46,10 @@ variables {
   cloud_account_service_account_email = "humanitec-orchestrator@my-project.iam.gserviceaccount.com"
   cloud_account_id                    = "my-gcp-cloud-account"
 
-  # terraform test sets the default of an ephemeral root variable only during apply, failing the apply. Set it explicitly
-  helm_release_set_wo = []
+  # terraform test sets the default of an ephemeral root variable only during apply, failing the apply. Set them explicitly.
+  # The module treats an empty operator_private_key as unset
+  helm_release_set_wo  = []
+  operator_private_key = ""
 }
 
 run "sets_fixed_gke_inputs" {
