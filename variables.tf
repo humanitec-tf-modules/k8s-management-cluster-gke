@@ -113,7 +113,7 @@ variable "operator_gcp_service_account_email" {
   }
 }
 
-# Variables passed through to the management-cluster-k8s module
+# Variables passed through to the k8s-management-cluster module
 # Note: no validation blocks on purpose because the child module already runs them
 variable "resource_definition_id" {
   description = "ID of the Resource Definition of type `k8s-cluster` representing the cluster. Must be unique within the Humanitec Organization. Defaults to `<resource_definition_id_prefix>-<suffix>` with a random suffix of four lowercase alphanumeric characters."

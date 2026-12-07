@@ -1,4 +1,4 @@
-# Verifies the inputs this module sets on the management-cluster-k8s module, and that variables are passed through.
+# Verifies the inputs this module sets on the k8s-management-cluster module, and that variables are passed through.
 #
 # All providers are mocked, so these tests run without Google Cloud credentials, a Kubernetes cluster, or a Humanitec Organization.
 
@@ -250,76 +250,76 @@ run "passes_through_outputs" {
 
   assert {
     condition     = output.operator_public_key == module.management_cluster.operator_public_key
-    error_message = "Output operator_public_key must be passed through from the management-cluster-k8s module"
+    error_message = "Output operator_public_key must be passed through from the k8s-management-cluster module"
   }
 
   assert {
     condition     = output.operator_private_key == module.management_cluster.operator_private_key
-    error_message = "Output operator_private_key must be passed through from the management-cluster-k8s module"
+    error_message = "Output operator_private_key must be passed through from the k8s-management-cluster module"
   }
 
   assert {
     condition     = output.operator_public_key_id == module.management_cluster.operator_public_key_id
-    error_message = "Output operator_public_key_id must be passed through from the management-cluster-k8s module"
+    error_message = "Output operator_public_key_id must be passed through from the k8s-management-cluster module"
   }
 
   assert {
     condition     = output.operator_public_key_fingerprint == module.management_cluster.operator_public_key_fingerprint
-    error_message = "Output operator_public_key_fingerprint must be passed through from the management-cluster-k8s module"
+    error_message = "Output operator_public_key_fingerprint must be passed through from the k8s-management-cluster module"
   }
 
   assert {
     condition     = output.operator_private_key_secret_name == module.management_cluster.operator_private_key_secret_name
-    error_message = "Output operator_private_key_secret_name must be passed through from the management-cluster-k8s module"
+    error_message = "Output operator_private_key_secret_name must be passed through from the k8s-management-cluster module"
   }
 
   assert {
     condition     = output.helm_release_namespace == module.management_cluster.helm_release_namespace
-    error_message = "Output helm_release_namespace must be passed through from the management-cluster-k8s module"
+    error_message = "Output helm_release_namespace must be passed through from the k8s-management-cluster module"
   }
 
   assert {
     condition     = output.helm_release_name == module.management_cluster.helm_release_name
-    error_message = "Output helm_release_name must be passed through from the management-cluster-k8s module"
+    error_message = "Output helm_release_name must be passed through from the k8s-management-cluster module"
   }
 
   assert {
     condition     = output.helm_release_version == module.management_cluster.helm_release_version
-    error_message = "Output helm_release_version must be passed through from the management-cluster-k8s module"
+    error_message = "Output helm_release_version must be passed through from the k8s-management-cluster module"
   }
 
   assert {
     condition     = output.helm_release_repository == module.management_cluster.helm_release_repository
-    error_message = "Output helm_release_repository must be passed through from the management-cluster-k8s module"
+    error_message = "Output helm_release_repository must be passed through from the k8s-management-cluster module"
   }
 
   assert {
     condition     = output.helm_release_chart == module.management_cluster.helm_release_chart
-    error_message = "Output helm_release_chart must be passed through from the management-cluster-k8s module"
+    error_message = "Output helm_release_chart must be passed through from the k8s-management-cluster module"
   }
 
   assert {
     condition     = output.resource_definition_id == module.management_cluster.resource_definition_id
-    error_message = "Output resource_definition_id must be passed through from the management-cluster-k8s module"
+    error_message = "Output resource_definition_id must be passed through from the k8s-management-cluster module"
   }
 
   assert {
     condition     = output.resource_definition_driver_type == module.management_cluster.resource_definition_driver_type
-    error_message = "Output resource_definition_driver_type must be passed through from the management-cluster-k8s module"
+    error_message = "Output resource_definition_driver_type must be passed through from the k8s-management-cluster module"
   }
 
   assert {
     condition     = output.cluster_role_name == module.management_cluster.cluster_role_name
-    error_message = "Output cluster_role_name must be passed through from the management-cluster-k8s module"
+    error_message = "Output cluster_role_name must be passed through from the k8s-management-cluster module"
   }
 
   assert {
     condition     = output.cluster_role_binding_name == module.management_cluster.cluster_role_binding_name
-    error_message = "Output cluster_role_binding_name must be passed through from the management-cluster-k8s module"
+    error_message = "Output cluster_role_binding_name must be passed through from the k8s-management-cluster module"
   }
 
   assert {
     condition     = output.cluster_access_subject == module.management_cluster.cluster_access_subject
-    error_message = "Output cluster_access_subject must be passed through from the management-cluster-k8s module"
+    error_message = "Output cluster_access_subject must be passed through from the k8s-management-cluster module"
   }
 }
