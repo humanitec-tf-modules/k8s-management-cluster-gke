@@ -66,7 +66,7 @@ run "creates_gcp_objects_with_defaults" {
   }
 
   assert {
-    condition     = google_project_iam_custom_role.orchestrator_cluster_access.title == "Humanitec Orchestrator access to GKE cluster my-gke"
+    condition     = google_project_iam_custom_role.orchestrator_cluster_access.title == "Humanitec Orchestrator GKE access (cluster my-gke)"
     error_message = "The IAM role title must be derived from the cluster name"
   }
 
