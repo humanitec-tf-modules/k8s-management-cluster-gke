@@ -68,7 +68,7 @@ locals {
     random_string.iam_role_id_suffix[0].result,
   ])
 
-  iam_role_title = coalesce(var.iam_role_title, "Humanitec Orchestrator access to GKE cluster ${var.gke_cluster_name}")
+  iam_role_title = coalesce(var.iam_role_title, "Humanitec Orchestrator GKE access (cluster ${var.gke_cluster_name})")
 
   # Driver input values for humanitec/k8s-cluster-gke. The child module drops null values so that the Driver defaults apply
   cluster_values = {
@@ -109,7 +109,7 @@ resource "google_project_iam_custom_role" "orchestrator_cluster_access" {
   project     = local.gke_project_id
   role_id     = local.iam_role_id
   title       = local.iam_role_title
-  description = "Humanitec Orchestrator access to the GKE cluster ${var.gke_cluster_name} in ${var.gke_location}. Kubernetes RBAC on the cluster grants the permissions on Kubernetes objects."
+  description = "Created for the GKE cluster ${var.gke_cluster_name} in ${var.gke_location}. Grants API server access to all clusters in the project; Kubernetes RBAC on that cluster grants the object permissions."
   permissions = [
     "container.clusters.connect",
     "container.clusters.get",
