@@ -32,7 +32,8 @@ data "google_service_account" "cloud_account" {
 }
 
 # Random suffix for the generated IAM custom role ID. Created only if no ID is passed in.
-# Regenerated whenever the role is recreated, so a new role never reuses the ID of a soft-deleted one
+# Regenerated when the cluster name or project changes, which also replaces the role, so the new role does not reuse the ID of the soft-deleted one.
+# Replacing the role by other means, such as "terraform apply -replace" or deleting it outside Terraform, keeps the existing suffix and ID
 resource "random_string" "iam_role_id_suffix" {
   count = var.iam_role_id == null ? 1 : 0
 
